@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Mágico de Aprendizaje</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 8px dotted #ffeb3b;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-decoration {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        .decoration-1 { top: 10px; left: 10%; }
+        .decoration-2 { top: 20px; right: 15%; }
+        .decoration-3 { bottom: 10px; left: 20%; }
+        .decoration-4 { bottom: 15px; right: 10%; }
+        
+        h1 {
+            font-size: 3rem;
+            text-shadow: 3px 3px 0 #ff6b6b;
+            margin: 10px 0;
+            color: #fff;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #ff6b6b;
+        }
+        
+        nav {
+            background: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 5px solid #ffeb3b;
+        }
+        
+        nav button {
+            background: linear-gradient(to bottom, #ff9a9e 0%, #fad0c4 100%);
+            border: 3px solid #fff;
+            color: #6a11cb;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .subject-section {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .math-section { border-color: #4caf50; }
+        .language-section { border-color: #2196f3; }
+        .arts-section { border-color: #ff9800; }
+        .religion-section { border-color: #9c27b0; }
+        
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .subject-title {
+            color: #6a11cb;
+            border-bottom: 3px dashed #ffcc00;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+        
+        .activity {
+            background: linear-gradient(to right, #a1c4fd 0%, #c2e9fb 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px dotted #fff;
+            position: relative;
+        }
+        
+        .activity h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .activity ol, .activity ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .activity li {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .game-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .game-card {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .game-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+        
+        .game-card h3 {
+            color: #6a11cb;
+            margin-bottom: 10px;
+        }
+        
+        .game-card p {
+            color: #333;
+        }
+        
+        .kids-image {
+            width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border: 5px solid #fff;
+        }
+        
+        .subject-image {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        
+        .interactive-btn {
+            background: linear-gradient(to right, #ff6b6b 0%, #ff8e8e 100%);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .interactive-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            border-top: 8px dotted #ffeb3b;
+        }
+        
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: float 8s infinite ease-in-out;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav button {
+                width: 90%;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Burbujas decorativas -->
+    <div class="bubble" style="width: 80px; height: 80px; top: 10%; left: 5%;"></div>
+    <div class="bubble" style="width: 60px; height: 60px; top: 20%; right: 8%;"></div>
+    <div class="bubble" style="width: 100px; height: 100px; bottom: 15%; left: 7%;"></div>
+    <div class="bubble" style="width: 70px; height: 70px; bottom: 25%; right: 10%;"></div>
+    
+    <header>
+        <div class="header-decoration">✏️</div>
+        <div class="header-decoration">📚</div>
+        <div class="header-decoration">🎨</div>
+        <div class="header-decoration">🔢</div>
+        
+        <h1>Mundo Mágico de Aprendizaje</h1>
+        <p class="subtitle">¡Donde aprender es una aventura divertida!</p>
+    </header>
+    
+    <nav>
+        <button onclick="showSubject('math')"><i class="fas fa-calculator"></i> Matemáticas</button>
+        <button onclick="showSubject('language')"><i class="fas fa-book"></i> Lenguaje</button>
+        <button onclick="showSubject('arts')"><i class="fas fa-paint-brush"></i> Artes Plásticas</button>
+        <button onclick="showSubject('religion')"><i class="fas fa-church"></i> Religión</button>
+        <button onclick="showSubject('home')"><i class="fas fa-home"></i> Inicio</button>
+    </nav>
+    
+    <div class="container">
+        <!-- Sección de Inicio -->
+        <div id="home" class="subject-section active">
+            <h2 class="subject-title">¡Bienvenido a nuestro Mundo Mágico de Aprendizaje!</h2>
+            
+            <img src="https://cdn.pixabay.com/photo/2017/08/01/00/38/boys-2562910_1280.png" alt="Niños aprendiendo" class="kids-image">
+            
+            <p style="text-align: center; font-size: 1.3rem; margin: 20px 0;">Selecciona una materia en el menú superior para comenzar a aprender con videos divertidos y actividades emocionantes.</p>
+            
+            <div class="game-container">
+                <div class="game-card" onclick="showSubject('math')">
+                    <div class="game-icon">➗</div>
+                    <h3>Matemáticas</h3>
+                    <p>Aprende números y operaciones con juegos divertidos</p>
+                </div>
+                
+                <div class="game-card" onclick="showSubject('language')">
+                    <div class="game-icon">📚</div>
+                    <h3>Lenguaje</h3>
+                    <p>Descubre el mundo de las letras y las palabras</p>
+                </div>
+                
+                <div class="game-card" onclick="showSubject('arts')">
+                    <div class="game-icon">🎨</div>
+                    <h3>Artes Plásticas</h3>
+                    <p>Expresa tu creatividad con manualidades y dibujos</p>
+                </div>
+                
+                <div class="game-card" onclick="showSubject('religion')">
+                    <div class="game-icon">⛪</div>
+                    <h3>Religión</h3>
+                    <p>Conoce valores y enseñanzas espirituales</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sección de Matemáticas -->
+        <div id="math" class="subject-section math-section">
+            <h2 class="subject-title">Matemáticas Divertidas</h2>
+            
+            <img src="https://cdn.pixabay.com/photo/2016/08/24/16/59/numbers-1617524_1280.png" alt="Números divertidos" class="subject-image">
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/2S5lcMvoLrk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <div class="activity">
+                <h3>¡Juguemos con los números!</h3>
+                <p>Intenta resolver estos problemas matemáticos:</p>
+                <ol>
+                    <li>Si tienes 3 manzanas y te regalan 2 más, ¿cuántas manzanas tienes en total?</li>
+                    <li>En una caja hay 10 lápices. Si sacas 4, ¿cuántos quedan?</li>
+                    <li>Si un pastel se divide en 8 porciones iguales y te comes 2, ¿cuántas porciones quedan?</li>
+                </ol>
+                <button class="interactive-btn" onclick="startMathGame()">Jugar con Números</button>
+            </div>
+            
+            <div class="activity">
+                <h3>Juego de Memoria Matemática</h3>
+                <p>Encuentra las parejas de operaciones y sus resultados.</p>
+                <button class="interactive-btn" onclick="alert('¡Juego iniciado! Encuentra las parejas: 2+2=4, 5-1=4, 3x3=9, 10/2=5')">Comenzar Juego</button>
+            </div>
+        </div>
+        
+        <!-- Sección de Lenguaje -->
+        <div id="language" class="subject-section language-section">
+            <h2 class="subject-title">Aventuras con el Lenguaje</h2>
+            
+            <img src="https://cdn.pixabay.com/photo/2016/03/31/23/11/alphabet-1296980_1280.png" alt="Letras del alfabeto" class="subject-image">
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/UXaJTkqXG10" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        
+            <div class="activity">
+                <h3>Creemos una Historia Juntos</h3>
+                <p>Completa la historia con las palabras adecuadas:</p>
+                <p>Érase una vez un ______ llamado Lucas. A Lucas le encantaba ______ por el bosque y encontrar ______ mágicos. Un día, descubrió una ______ brillante escondida debajo de un ______ grande.</p>
+                <input type="text" placeholder="Escribe tu palabra aquí" id="storyWord" style="padding: 10px; border-radius: 20px; border: 2px solid #2196f3; width: 100%; max-width: 300px; margin: 10px 0;">
+                <button class="interactive-btn" onclick="alert('¡Palabra añadida a la historia!')">Añadir a la historia</button>
+            </div>
+            
+            <div class="activity">
+                <h3>Sopa de Letras</h3>
+                <p>Encuentra las palabras escondidas: CASA, PERRO, GATO, SOL, LUNA</p>
+                <button class="interactive-btn" onclick="alert('¡Sopa de letras activada! Busca: C-A-S-A, P-E-R-R-O, etc.')">Jugar a la Sopa de Letras</button>
+            </div>
+        </div>
+        
+        <!-- Sección de Artes Plásticas -->
+        <div id="arts" class="subject-section arts-section">
+            <h2 class="subject-title">Explorando las Artes Plásticas</h2>
+            
+            <img src="https://cdn.pixabay.com/photo/2016/03/31/19/29/art-1299761_1280.png" alt="Materiales de arte" class="subject-image">
+            
+            <div class="video-container">
+                <iframe src=" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <div class="activity">
+                <h3>Instrucciones para Dibujar un Animal</h3>
+                <ol>
+                    <li>Dibuja un círculo grande para el cuerpo</li>
+                    <li>Añade un círculo más pequeño para la cabeza</li>
+                    <li>Dibuja las patas con rectángulos alargados</li>
+                    <li>Añade orejas, ojos y una cola</li>
+                    <li>¡Decora tu animal con colores divertidos!</li>
+                </ol>
+                <button class="interactive-btn" onclick="alert('¡Tiempo de dibujar! Prepara tus lápices de colores.')">Comenzar a Dibujar</button>
+            </div>
+            
+            <div class="activity">
+                <h3>Galería de Arte Virtual</h3>
+                <p>Sube tus dibujos para compartirlos con otros niños:</p>
+                <input type="file" accept="image/*" style="margin: 10px 0;">
+                <button class="interactive-btn" onclick="alert('¡Tu obra de arte ha sido compartida en la galería!')">Compartir Mi Dibujo</button>
+            </div>
+        </div>
+        
+        <!-- Sección de Religión -->
+        <div id="religion" class="subject-section religion-section">
+            <h2 class="subject-title">Aprendiendo sobre Religión y Valores</h2>
+            
+            <img src="https://cdn.pixabay.com/photo/2016/03/31/21/55/helping-hand-1296383_1280.png" alt="Manos ayudando" class="subject-image">
+            
+            <div class="video-container">
+                <iframe src="https://youtu.be/Lqf5WmulMYI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <div class="activity">
+                <h3>Valores Importantes</h3>
+                <p>Une cada valor con su definición:</p>
+                <ul>
+                    <li>Amor → Cuidar y querer a los demás</li>
+                    <li>Respeto → Tratar a todos con consideración</li>
+                    <li>Solidaridad → Ayudar a quienes lo necesitan</li>
+                    <li>Perdón → Dar una nueva oportunidad</li>
+                </ul>
+            </div>
+            
+            <div class="activity"></div>
+                <h3>Reflexión del Día</h3>
+                <p>"Trata a los demás como te gustaría que te trataran a ti"</p>
+                <p>¿Cómo puedes aplicar este valor hoy?</p>
+                <textarea placeholder="Escribe tu reflexión aquí..." style="width: 100%; padding: 10px; border-radius: 15px; border: 2px solid #9c27b0; min-height: 100px; margin: 10px 0;"></textarea>
+                <button class="interactive-btn" onclick="alert('¡Gracias por compartir tu reflexión!')">Compartir</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Programa Educativo "Mundo Mágico de Aprendizaje" - © 2023</p>
+        <p>Diseñado para hacer el aprendizaje divertido para todos los niños</p>
+    </footer>
+
+    <script>
+        function showSubject(subjectId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.subject-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(subjectId).classList.add('active');
+        }
+        
+        // Simulación de juego interactivo (simplificado)
+        function startMathGame() {
+            alert("¡Bienvenido al juego de matemáticas! Resuelve problemas para ganar puntos.");
+            let score = 0;
+            
+            const answer1 = prompt("¿Cuánto es 5 + 3?");
+            if (parseInt(answer1) === 8) {
+                score += 10;
+                alert("¡Correcto! +10 puntos");
+            } else {
+                alert("Incorrecto. La respuesta es 8");
+            }
+            
+            const answer2 = prompt("¿Cuánto es 10 - 4?");
+            if (parseInt(answer2) === 6) {
+                score += 10;
+                alert("¡Correcto! +10 puntos");
+            } else {
+                alert("Incorrecto. La respuesta es 6");
+            }
+            
+            alert(`Juego terminado. Puntuación final: ${score} puntos`);
+        }
+        
+        // Crear burbujas decorativas dinámicas
+        function createBubbles() {
+            const body = document.querySelector('body');
+            for (let i = 0; i < 10; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                const size = Math.random() * 60 + 40;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                bubble.style.left = `${Math.random() * 90}%`;
+                bubble.style.top = `${Math.random() * 90}%`;
+                
+                bubble.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                bubble.style.animationDelay = `${Math.random() * 5}s`;
+                
+                body.appendChild(bubble);
+            }
+        }
+        
+        // Inicializar burbujas cuando se carga la página
+        window.onload = function() {
+            createBubbles();               
