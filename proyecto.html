@@ -1,0 +1,99 @@
+// Guarda esto como App.jsx en un proyecto React + Tailwind (Vite o CRA)
+import React, { useState, useEffect } from "react";
+
+const LESSONS = [
+  {
+    id: "letras",
+    title: "Letras",
+    intro: "Aprendamos las letras con dibujos.",
+    slides: [
+      { id: 1, text: "A - Abeja", img: null },
+      { id: 2, text: "B - Barco", img: null },
+      { id: 3, text: "C - Casa", img: null },
+    ],
+    quiz: [
+      { q: "¿Qué letra tiene abeja?", options: ["A", "B", "C"], a: "A" },
+      { q: "¿Qué letra tiene barco?", options: ["A", "B", "C"], a: "B" },
+      { q: "¿Qué letra tiene casa?", options: ["A", "B", "C"], a: "C" },
+    ],
+  },
+  {
+    id: "numeros",
+    title: "Números",
+    intro: "Contemos del 1 al 5.",
+    slides: [
+      { id: 1, text: "1 - Uno" },
+      { id: 2, text: "2 - Dos" },
+      { id: 3, text: "3 - Tres" },
+    ],
+    quiz: [
+      { q: "¿Cuántos dedos muestra una mano (aprox)?", options: ["3", "4", "5"], a: "5" },
+      { q: "¿Cuánto es 1+1?", options: ["1", "2", "3"], a: "2" },
+      { q: "¿Cuánto es 2+1?", options: ["2", "3", "4"], a: "3" },
+    ],
+  },
+];
+
+function saveStars(n) {
+  localStorage.setItem("aprendekids_stars", String(n));
+}
+function loadStars() {
+  return Number(localStorage.getItem("aprendekids_stars") || 0);
+}
+
+export default function App() {
+  const [screen, setScreen] = useState("home"); // home | lesson | quiz | profile | parents
+  const [selected, setSelected] = useState(null); // lesson id
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [stars, setStars] = useState(loadStars());
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [scoreThisQuiz, setScoreThisQuiz] = useState(0);
+  const [pin, setPin] = useState("");
+  const [parentMode, setParentMode] = useState(false);
+
+  useEffect(() => {
+    saveStars(stars);
+  }, [stars]);
+
+  const startLesson = (lessonId) => {
+    setSelected(lessonId);
+    setSlideIndex(0);
+    setScreen("lesson");
+  };
+
+  const startQuiz = (lessonId) => {
+    setSelected(lessonId);
+    setQuizIndex(0);
+    setScoreThisQuiz(0);
+    setScreen("quiz");
+  };
+
+  const handleAnswer = (choice) => {
+    const lesson = LESSONS.find((l) => l.id === selected);
+    const q = lesson.quiz[quizIndex];
+    if (choice === q.a) {
+      setScoreThisQuiz((s) => s + 1);
+      setStars((s) => s + 1); // recompensa inmediata
+    }
+    const next = quizIndex + 1;
+    if (next >= lesson.quiz.length) {
+      alert(`¡Terminaste! Puntos en este quiz: ${scoreThisQuiz + (choice === q.a ? 1 : 0)}`);
+      setScreen("home");
+    } else {
+      setQuizIndex(next);
+    }
+  };
+
+  const renderHome = () => (
+    <div className="p-6 max-w-xl mx-auto">
+      <header className="mb-6">
+        <h1 className="text-3xl font-bold">AprendeKids</h1>
+        <p className="text-sm">Juegos cortos y lecciones para niños.</p>
+        <div className="mt-3">⭐ Estrellas: <b>{stars}</b></div>
+      </header>
+
+      <section className="grid gap-4">
+        {LESSONS.map((l) => (
+          <div key={l.id} className="p-4 rounded-xl shadow-md bg-white">
+            <h2 className="text-xl font-semibold">{l.title}</h2>
+            <p className="text-sm">{l.intro}</p>

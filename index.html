@@ -18,6 +18,33 @@
             color: #333;
             min-height: 100vh;
         }
+        .neon-button {
+    /* Estilos básicos del botón */
+            padding: 15px 30px;
+            font-size: 24px;
+            color: #3e09ff; /* Color del texto neón inicial */
+            background-color: transparent;
+            border: 2px solid #099dff; /* Borde del mismo color */
+            border-radius: 50px; /* Bordes redondeados */
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease; /* Transición suave para los efectos */
+
+    /* Sombra de texto para el efecto neón en el texto */
+           text-shadow: 0 0 10px #09ffea, 0 0 20px #09b9ff, 0 0 40px #09b1ff;
+
+    /* Sombra de caja para el efecto neón alrededor del botón */
+           box-shadow: 0 0 5px #09a5ff, 0 0 20px #09f7ff, 0 0 50px #07afe2, inset 0 0 10px #03d1ec;
+            }
+
+        .neon-button:hover {
+    /* Efecto al pasar el cursor */
+           background-color: #09ffff; /* Cambia el fondo a color neón */
+           color: #000; /* Cambia el color del texto para que contraste */
+           box-shadow: 0 0 10px #09c6ff, 0 0 40px #09ceff, 0 0 80px #09f7ff, inset 0 0 20px #0988ff; /* Sombra más intensa */
+           text-shadow: none; /* Opcional: quitar la sombra del texto cuando se hace hover */
+           transform: scale(1.05); /* Un ligero zoom para mayor interactividad */
+        }
         
         header {
             background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
@@ -354,11 +381,7 @@
         <div id="math" class="subject-section math-section">
             <h2 class="subject-title">Matemáticas Divertidas</h2>
             
-            <img src="https://cdn.pixabay.com/photo/2016/08/24/16/59/numbers-1617524_1280.png" alt="Números divertidos" class="subject-image">
-            
-            <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/2S5lcMvoLrk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
+        
             
             <div class="activity">
                 <h3>¡Juguemos con los números!</h3>
@@ -375,7 +398,11 @@
                 <h3>Juego de Memoria Matemática</h3>
                 <p>Encuentra las parejas de operaciones y sus resultados.</p>
                 <button class="interactive-btn" onclick="alert('¡Juego iniciado! Encuentra las parejas: 2+2=4, 5-1=4, 3x3=9, 10/2=5')">Comenzar Juego</button>
-            </div>
+            </div>+
+            <h2> juegos de matematica</h2>
+            <a href= "https://www.educaplus.org/game/ordena-numeros ">  
+            <button class="neon-button">matematica</button>
+            </a>
         </div>
         
         <!-- Sección de Lenguaje -->
@@ -385,9 +412,9 @@
             <img src="https://cdn.pixabay.com/photo/2016/03/31/23/11/alphabet-1296980_1280.png" alt="Letras del alfabeto" class="subject-image">
             
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/UXaJTkqXG10" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/9U8uYMFsCVA" frameborder="0" allowfullscreen></iframe>
             </div>
-        
+            
             <div class="activity">
                 <h3>Creemos una Historia Juntos</h3>
                 <p>Completa la historia con las palabras adecuadas:</p>
@@ -401,6 +428,10 @@
                 <p>Encuentra las palabras escondidas: CASA, PERRO, GATO, SOL, LUNA</p>
                 <button class="interactive-btn" onclick="alert('¡Sopa de letras activada! Busca: C-A-S-A, P-E-R-R-O, etc.')">Jugar a la Sopa de Letras</button>
             </div>
+            <h2> juegos de lenguaje</h2>
+            <a href= "https://www.educaplus.org/game/sopa-paises-del-mundo ">  
+            <button class="neon-button">lenguaje</button>
+            </a>
         </div>
         
         <!-- Sección de Artes Plásticas -->
@@ -410,7 +441,7 @@
             <img src="https://cdn.pixabay.com/photo/2016/03/31/19/29/art-1299761_1280.png" alt="Materiales de arte" class="subject-image">
             
             <div class="video-container">
-                <iframe src=" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/Vk8eQ4tXf_0" frameborder="0" allowfullscreen></iframe>
             </div>
             
             <div class="activity">
@@ -431,6 +462,11 @@
                 <input type="file" accept="image/*" style="margin: 10px 0;">
                 <button class="interactive-btn" onclick="alert('¡Tu obra de arte ha sido compartida en la galería!')">Compartir Mi Dibujo</button>
             </div>
+            <h2> juegos de artes plasticas</h2>
+            <a href= "https://www.educaplus.org/game/palabra-secreta-figuras-geometricas ">  
+            <button class="neon-button">artes plasticas</button>
+            </a>
+
         </div>
         
         <!-- Sección de Religión -->
@@ -440,7 +476,7 @@
             <img src="https://cdn.pixabay.com/photo/2016/03/31/21/55/helping-hand-1296383_1280.png" alt="Manos ayudando" class="subject-image">
             
             <div class="video-container">
-                <iframe src="https://youtu.be/Lqf5WmulMYI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/6CgBvhjhPHE" frameborder="0" allowfullscreen></iframe>
             </div>
             
             <div class="activity">
@@ -454,13 +490,17 @@
                 </ul>
             </div>
             
-            <div class="activity"></div>
+            <div class="activity">
                 <h3>Reflexión del Día</h3>
                 <p>"Trata a los demás como te gustaría que te trataran a ti"</p>
                 <p>¿Cómo puedes aplicar este valor hoy?</p>
                 <textarea placeholder="Escribe tu reflexión aquí..." style="width: 100%; padding: 10px; border-radius: 15px; border: 2px solid #9c27b0; min-height: 100px; margin: 10px 0;"></textarea>
                 <button class="interactive-btn" onclick="alert('¡Gracias por compartir tu reflexión!')">Compartir</button>
             </div>
+            <h2>juegos de religion</h2>
+            <a href= "https://www.cristic.com/la-biblia/?portfolioCats=115 ">  
+            <button class="neon-button">religion</button>
+            </a>
         </div>
     </div>
     
@@ -527,4 +567,8 @@
         
         // Inicializar burbujas cuando se carga la página
         window.onload = function() {
-            createBubbles();               
+            createBubbles();
+        };
+    </script>
+</body>
+</html>
